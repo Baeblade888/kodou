@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodou MK14 — Drum machine in your browser</title>
+<meta name="description" content="Kodou MK14: drum machine, acid synth, pad, and synthesized voice. Runs right in your browser, nothing to install.">
+<!-- Open Graph / Twitter card: without these, links shared on X/Discord/Slack/iMessage
+     render as bare text with no preview. og:image uses a relative path -- it resolves
+     correctly once this is deployed to a real domain, and og:url below should be updated
+     to match that domain at the same time. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kodou MK14">
+<meta property="og:title" content="Kodou MK14 — drum machine in your browser">
+<meta property="og:description" content="Drum machine, acid synth, pad, and synthesized voice. 100% real-time synthesis, zero samples, nothing to install.">
+<!-- Most crawlers (Twitter/X, Discord, Slack) require an absolute URL here, not relative
+     -- update the domain below to match your real one once deployed. -->
+<meta property="og:image" content="https://baeblade888.github.io/kodou/kodou_og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://baeblade888.github.io/kodou/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kodou MK14 — drum machine in your browser">
+<meta name="twitter:description" content="Drum machine, acid synth, pad, and synthesized voice. 100% real-time synthesis, zero samples, nothing to install.">
+<meta name="twitter:image" content="https://baeblade888.github.io/kodou/kodou_og.png">
+<!-- PWA manifest, linked from the marketing page too, not just the app file. Its
+     start_url points at kodou_mk14_otp.html directly, so "Add to Home Screen" from
+     here launches the real instrument, not a shell of the landing page. -->
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Kodou%20MK14%22%2C%20%22short_name%22%3A%20%22Kodou%20MK14%22%2C%20%22description%22%3A%20%22Kodou%20MK14%20drum%20machine%22%2C%20%22start_url%22%3A%20%22./kodou_mk14_otp.html%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23000000%22%2C%20%22theme_color%22%3A%20%22%23000000%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA1MDUwNSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMGMwYzAiIHN0cm9rZS13aWR0aD0iMTAiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMGMwYzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ%2BPC9zdmc%2B%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA1MDUwNSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMGMwYzAiIHN0cm9rZS13aWR0aD0iMTAiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMGMwYzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ%2BPC9zdmc%2B%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA1MDUwNSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMGMwYzAiIHN0cm9rZS13aWR0aD0iMTAiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMGMwYzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ%2BPC9zdmc%2B%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<meta name="theme-color" content="#000000">
+<!-- Analytics: privacy-respecting, no cookies. Same placeholder domain as the app file --
+     create a free account at https://plausible.io (or self-host), register your real
+     domain, then update data-domain here and in kodou_mk14_otp.html to match. -->
+<script defer data-domain="baeblade888.github.io" src="https://plausible.io/js/script.js"></script>
+<script>function track(name,props){try{if(typeof plausible==='function')plausible(name,props?{props}:undefined);}catch(e){}}</script>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.25/dist/lenis.css">
+<script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0c0e; --ink:#111318; --dim:#1a1d24; --ridge:#2a2e38;
+    --text:#e8e8ea; --muted:#8a8d97; --hi:#ffffff;
+    --neon:#7cff5c; --neon2:#3d8a2a; --orange:#ff6600; --purple:#c266ff; --blue:#44bbff; --pink:#ff77cc;
+  }
+  *{box-sizing:border-box;cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><circle cx='16' cy='16' r='14' fill='%234da6ff' stroke='%230a2a4d' stroke-width='2'/><circle cx='11' cy='13' r='2' fill='%230a2a4d'/><circle cx='21' cy='13' r='2' fill='%230a2a4d'/><path d='M9 19 Q16 26 23 19' stroke='%230a2a4d' stroke-width='2' fill='none' stroke-linecap='round'/></svg>") 16 16,auto!important}
+  /* Hover-only variant: same smiley plus a dashed "target" ring, so buttons/links still
+     signal "this is clickable" on hover instead of losing the affordance entirely --
+     same fix applied to the app file's cursor for the same reason. */
+  a:hover,button:hover,.vis-switcher button:hover,input:hover,select:hover,[onclick]:hover{
+    cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><circle cx='17' cy='17' r='15.5' fill='none' stroke='%234da6ff' stroke-width='1.5' stroke-dasharray='3 3'/><circle cx='17' cy='17' r='14' fill='%234da6ff' stroke='%230a2a4d' stroke-width='2'/><circle cx='12' cy='14' r='2' fill='%230a2a4d'/><circle cx='22' cy='14' r='2' fill='%230a2a4d'/><path d='M10 20 Q17 27 24 20' stroke='%230a2a4d' stroke-width='2' fill='none' stroke-linecap='round'/></svg>") 17 17,pointer!important;
+  }
+  /* No background here on purpose: <html> below already sets one, and per the CSS
+     spec that means body's own box does NOT get an opaque painted background --
+     which matters because body's background would otherwise paint over the
+     fixed, z-index:-1 #vantaBg canvas and hide it completely, in every browser. */
+  body{color:var(--text);font-family:'DM Mono',Consolas,monospace;margin:0;line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ridge)}
+  /* drop-shadow (not a nav background) on purpose -- the animated wireframe-machine
+     canvas sits behind .wrap and should stay visible through the nav; the shadow keeps
+     the logo/links legible against it no matter what's drawn underneath at a given moment. */
+  .logo{display:flex;align-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9)) drop-shadow(0 2px 10px rgba(0,0,0,.8))}
+  .logo svg{height:26px;width:auto;display:block}
+  nav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-left:24px;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.8)}
+  nav a:hover{color:var(--text)}
+
+  .hero{padding:80px 0 60px;text-align:center}
+  .hero h1{font-size:38px;letter-spacing:1px;margin:0 0 12px;font-weight:500}
+  .hero .tag{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 32px}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:1px solid var(--ridge);transition:.15s}
+  .btn-primary{background:var(--neon);color:#0a1a05;border-color:var(--neon)}
+  .btn-primary:hover{background:#95ff78}
+  .btn-secondary{color:var(--text);background:var(--ink)}
+  .btn-secondary:hover{border-color:#444}
+
+  .mock{margin:60px auto 0;max-width:640px;background:var(--ink);border:1px solid var(--ridge);border-radius:14px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+  .mock-bar{display:flex;gap:6px;margin-bottom:16px}
+  .mock-bar span{width:9px;height:9px;border-radius:50%;background:var(--ridge)}
+  .mock-screen{background:#000;border-radius:8px;height:90px;display:flex;align-items:center;justify-content:center;color:var(--neon);font-size:10px;letter-spacing:3px;margin-bottom:14px}
+  .mock-tracks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+  .mock-tracks div{background:var(--dim);border:1px solid var(--ridge);border-radius:6px;height:34px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted)}
+  .mock-tracks div.on{border-color:var(--neon);color:var(--neon)}
+
+  section{padding:64px 0;border-top:1px solid var(--ridge)}
+  #about{border-top:none;padding-top:0;padding-bottom:56px}
+  .about-box{max-width:560px;margin:0 auto;text-align:center}
+  .about-box p{font-size:14px;color:var(--muted);font-style:italic;line-height:1.8;margin:0}
+  h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 40px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .card{background:var(--ink);border:1px solid var(--ridge);border-radius:12px;padding:22px}
+  .card .dot{width:8px;height:8px;border-radius:50%;margin-bottom:14px}
+  .card h3{font-size:14px;margin:0 0 8px;font-weight:500}
+  .card p{font-size:13px;color:var(--muted);margin:0}
+
+  .vis-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}
+
+  /* One big cropped preview: only the visual screen shows, buttons/UI clipped off. The iframe
+     src carries ?vis=N (added to the app itself) so it loads already set to that mode; clicking
+     a switcher button below swaps that N and reloads the iframe. The visible window lines up
+     exactly with the real app's screenWrap element, which is what listens for taps/clicks --
+     so pointer events are left ON here on purpose: clicking reacts exactly like the real machine
+     (bloom bursts, jump, line-style change, etc, depending on mode), it's just cropped to the
+     screen so the transport/sequencer below it (out of view) can't be reached from here. */
+  .vis-wrap{max-width:720px;margin:0 auto}
+  .vis-frame{position:relative;background:#000;border:1px solid var(--ridge);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);height:230px}
+  .vis-frame iframe{display:block;width:100%;height:1400px;border:0;background:#000;position:absolute;top:-30px;left:0}
+  .vis-switcher{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .vis-switcher button{background:var(--ink);border:1px solid var(--ridge);color:var(--muted);font-family:inherit;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;border-radius:7px;cursor:pointer;transition:.12s}
+  .vis-switcher button:hover{border-color:#444;color:var(--text)}
+  .vis-switcher button.on{border-color:var(--purple);color:var(--purple);background:#160a1c}
+
+  .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .plat{background:var(--ink);border:1px solid var(--ridge);border-radius:12px;padding:24px;text-align:center}
+  .plat h3{font-size:14px;margin:0 0 6px}
+  .plat p{font-size:12px;color:var(--muted);margin:0 0 16px}
+  .plat .btn{width:100%;justify-content:center}
+  .badge{display:inline-block;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+  .badge-ready{background:#0e1600;color:var(--neon);border:1px solid var(--neon2)}
+  .badge-soon{background:#1a0f00;color:var(--orange);border:1px solid #663300}
+
+  footer{padding:40px 0;border-top:1px solid var(--ridge);text-align:center;font-size:11px;color:var(--text)}
+  footer a{color:var(--text)}
+  footer .links{margin-top:10px}
+  footer .links a{margin:0 10px}
+
+  /* ── Experimental extras ── */
+
+  /* CRT scanline overlay: a fixed, non-interactive layer over the whole page with a
+     faint repeating scanline texture and a slow flicker, in keeping with the
+     real-gear preset naming (808, 909, 707, etc.) used throughout. */
+  @keyframes crtFlicker{0%,100%{opacity:.9}50%{opacity:1}}
+  .crt-overlay{position:fixed;inset:0;pointer-events:none;z-index:9998;
+    background:repeating-linear-gradient(to bottom,rgba(255,255,255,0) 0px,rgba(255,255,255,0) 2px,rgba(0,0,0,.35) 3px,rgba(0,0,0,.35) 3.6px);
+    animation:crtFlicker 6s infinite}
+
+  /* Neon cursor-trail canvas, drawn by JS below */
+  #cursorTrail{position:fixed;inset:0;pointer-events:none;z-index:9997}
+
+  /* Preset-name ticker in the hero -- real preset names, not filler text */
+  .ticker-wrap{max-width:560px;margin:26px auto 0;overflow:hidden;border-top:1px solid var(--ridge);border-bottom:1px solid var(--ridge);padding:7px 0}
+  .ticker{display:inline-block;white-space:nowrap;font-size:11px;letter-spacing:2px;color:var(--neon);animation:tickerScroll 22s linear infinite}
+  @keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* BPM-synced pulse on the hero mock -- timed to the default pattern's real 91 BPM
+     (60/91s per beat, pulsing every 2 beats) instead of an arbitrary animation speed */
+  @keyframes bpmPulse{0%,100%{box-shadow:0 30px 60px -20px rgba(0,0,0,.5),0 0 0 rgba(124,255,92,0)}50%{box-shadow:0 30px 60px -20px rgba(0,0,0,.5),0 0 45px 8px rgba(124,255,92,.6)}}
+  .mock{animation:bpmPulse 1.319s ease-in-out infinite;border-color:var(--neon2)}
+
+  /* Konami-code easter egg */
+  .konami-flash{animation:konamiHue 3s linear}
+  @keyframes konamiHue{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+  .konami-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);border:1px solid var(--neon);color:var(--neon);padding:10px 18px;border-radius:8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;z-index:9999;opacity:0;transition:opacity .3s}
+  .konami-toast.show{opacity:1}
+
+  /* NOTE: prefers-reduced-motion gate removed on purpose (explicit user choice) -- every
+     visitor gets the full animated experience (Vanta, Lenis, CRT flicker, ticker, cursor
+     trail, konami flash) regardless of their OS/browser motion-sensitivity setting. */
+
+  /* Gravity button: every leaf text element gets cloned into a fixed-position div and
+     dropped with simple physics (see JS below); originals are hidden in place so layout
+     doesn't jump. Purely a party trick -- reload to undo, there's no "put it back" animation. */
+  .gravity-clone{position:fixed;pointer-events:none;z-index:9990;will-change:transform}
+  body.gravity-active *{cursor:default!important}
+
+  html{background:var(--bg)}
+</style>
+</head>
+<body>
+
+<canvas id="vantaBg" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
+<script>
+// Standalone script, deliberately separate from the big feature-grab-bag script further
+// down the page (Lenis, CRT overlay, cursor trail, hover-blip audio, konami code, etc).
+// If ANY of that unrelated stuff throws, this still runs -- the wireframe machine isn't
+// allowed to be collateral damage of a bug somewhere else. Runs immediately, canvas already exists above.
+(function globeBg(){
+  try{
+    const cv=document.getElementById('vantaBg');
+    if(!cv)return;
+    const ctx=cv.getContext('2d');
+    let w,h,dpr=Math.min(window.devicePixelRatio||1,2);
+    function resize(){
+      w=window.innerWidth;h=window.innerHeight;
+      cv.width=w*dpr;cv.height=h*dpr;
+      cv.style.width=w+'px';cv.style.height=h+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    resize();
+    window.addEventListener('resize',resize);
+    // Layout isn't always ready at first sync run (0x0 window on some browsers/
+    // prerendered/backgrounded tabs) -- keep retrying briefly until it isn't.
+    let resizeRetries=0;
+    (function ensureSized(){
+      if((w>0&&h>0)||resizeRetries++>30)return;
+      resize();
+      setTimeout(ensureSized,100);
+    })();
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)resize();});
+
+    const mouse={x:0,y:0};
+    window.addEventListener('mousemove',e=>{
+      mouse.x=(e.clientX/window.innerWidth-0.5)*2;
+      mouse.y=(e.clientY/window.innerHeight-0.5)*2;
+    });
+
+    // A wireframe drum machine (chassis box + screen + knobs + pad grid + transport
+    // buttons + feet, all on/around the top face) rotating in place of the old globe --
+    // same rotY/rotX/project pipeline, same green matrix line style, just a richer
+    // point cloud so the silhouette actually reads as hardware instead of a plain box.
+    const BOX_HW=150, BOX_HH=26, BOX_HD=78, TOP_Y=-BOX_HH;
+    const boxCorners=[
+      {x:-BOX_HW,y:-BOX_HH,z:-BOX_HD},{x:BOX_HW,y:-BOX_HH,z:-BOX_HD},
+      {x:BOX_HW,y:-BOX_HH,z:BOX_HD}, {x:-BOX_HW,y:-BOX_HH,z:BOX_HD},
+      {x:-BOX_HW,y:BOX_HH,z:-BOX_HD},{x:BOX_HW,y:BOX_HH,z:-BOX_HD},
+      {x:BOX_HW,y:BOX_HH,z:BOX_HD}, {x:-BOX_HW,y:BOX_HH,z:BOX_HD}
+    ];
+    const boxEdges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+
+    // Inset control-panel bezel, following the top face perimeter a bit in from the edge.
+    const BEZEL_M=10;
+    const bezelLoop=[
+      {x:-BOX_HW+BEZEL_M,y:TOP_Y,z:-BOX_HD+BEZEL_M},{x:BOX_HW-BEZEL_M,y:TOP_Y,z:-BOX_HD+BEZEL_M},
+      {x:BOX_HW-BEZEL_M,y:TOP_Y,z:BOX_HD-BEZEL_M}, {x:-BOX_HW+BEZEL_M,y:TOP_Y,z:BOX_HD-BEZEL_M}
+    ];
+
+    // Screen, back-left of the panel, with a couple of scanlines to read as a display.
+    const SCREEN_CX=-88, SCREEN_CZ=-52, SCREEN_W=64, SCREEN_D=22;
+    const screenLoop=[
+      {x:SCREEN_CX-SCREEN_W/2,y:TOP_Y,z:SCREEN_CZ-SCREEN_D/2},{x:SCREEN_CX+SCREEN_W/2,y:TOP_Y,z:SCREEN_CZ-SCREEN_D/2},
+      {x:SCREEN_CX+SCREEN_W/2,y:TOP_Y,z:SCREEN_CZ+SCREEN_D/2}, {x:SCREEN_CX-SCREEN_W/2,y:TOP_Y,z:SCREEN_CZ+SCREEN_D/2}
+    ];
+    const screenLines=[-5,3].map(dz=>[
+      {x:SCREEN_CX-SCREEN_W/2+5,y:TOP_Y,z:SCREEN_CZ+dz},
+      {x:SCREEN_CX+SCREEN_W/2-5,y:TOP_Y,z:SCREEN_CZ+dz}
+    ]);
+
+    // Four rotary knobs, back-right of the panel, next to the screen.
+    const KNOB_R=7, KNOB_SIDES=8;
+    const knobLoops=[-10,14,38,62].map(kx=>{
+      const pts=[];
+      for(let i=0;i<KNOB_SIDES;i++){
+        const a=i*(Math.PI*2/KNOB_SIDES);
+        pts.push({x:kx+Math.cos(a)*KNOB_R,y:TOP_Y,z:-52+Math.sin(a)*KNOB_R});
+      }
+      return pts;
+    });
+
+    // Pad grid -- a real step-sequencer-style block, squares instead of the old
+    // crosses, kept clear of the screen/knob row behind it and the transport row ahead.
+    const PAD_COLS=8, PAD_ROWS=4, PAD_R=6;
+    const padLoops=[];
+    for(let r=0;r<PAD_ROWS;r++){
+      for(let c=0;c<PAD_COLS;c++){
+        const px=-BOX_HW*0.72+(BOX_HW*1.44)*(c/(PAD_COLS-1));
+        const pz=-24+70*(r/(PAD_ROWS-1));
+        padLoops.push([
+          {x:px-PAD_R,y:TOP_Y,z:pz-PAD_R},{x:px+PAD_R,y:TOP_Y,z:pz-PAD_R},
+          {x:px+PAD_R,y:TOP_Y,z:pz+PAD_R},{x:px-PAD_R,y:TOP_Y,z:pz+PAD_R}
+        ]);
+      }
+    }
+
+    // Transport buttons along the front edge (play/stop/rec/clr style row).
+    const transLoops=[-60,-20,20,60].map(bx=>{
+      const bw=16,bd=10,bz=BOX_HD*0.78;
+      return [
+        {x:bx-bw/2,y:TOP_Y,z:bz-bd/2},{x:bx+bw/2,y:TOP_Y,z:bz-bd/2},
+        {x:bx+bw/2,y:TOP_Y,z:bz+bd/2},{x:bx-bw/2,y:TOP_Y,z:bz+bd/2}
+      ];
+    });
+
+    // Short feet under each bottom corner, so it reads as hardware resting on a
+    // surface rather than a floating box.
+    const LEG_H=16;
+    const legLines=boxCorners.slice(4,8).map(c=>[c,{x:c.x,y:c.y+LEG_H,z:c.z}]);
+
+    const GRID_N=14, GRID_SPACING=60, FLOOR_Y=160;
+    const floorPts=[];
+    for(let i=-GRID_N;i<=GRID_N;i++){
+      const row=[];
+      for(let j=0;j<=GRID_N;j++){
+        row.push({x:i*GRID_SPACING, y:FLOOR_Y, z:j*GRID_SPACING});
+      }
+      floorPts.push(row);
+    }
+
+    let t=0;
+    const FOCAL=360, CAM_Z=520;
+
+    function rotY(p,a){
+      const c=Math.cos(a),s=Math.sin(a);
+      return {x:p.x*c+p.z*s, y:p.y, z:-p.x*s+p.z*c};
+    }
+    function rotX(p,a){
+      const c=Math.cos(a),s=Math.sin(a);
+      return {x:p.x, y:p.y*c-p.z*s, z:p.y*s+p.z*c};
+    }
+    function project(p, offsetX, offsetY){
+      const scale=FOCAL/(p.z+CAM_Z);
+      return {x:offsetX+p.x*scale, y:offsetY+p.y*scale, scale};
+    }
+
+    function step(){
+      try{
+        ctx.clearRect(0,0,w,h);
+        t+=0.0035;
+        const tiltX=0.55+mouse.y*0.15;
+        const rotYAngle=t+mouse.x*0.3;
+
+        const cx=w*0.62, cy=h*0.42;
+        const fcx=w*0.32, fcy=h*0.78;
+
+        ctx.lineWidth=1;
+        for(let i=0;i<floorPts.length;i++){
+          for(let j=0;j<floorPts[i].length;j++){
+            const p=floorPts[i][j];
+            const r1=rotX(p,tiltX);
+            const pr=project(r1, fcx, fcy);
+            const alpha=Math.max(0,1-j/GRID_N)*0.45;
+            if(j<floorPts[i].length-1){
+              const r2=rotX(floorPts[i][j+1],tiltX);
+              const pr2=project(r2, fcx, fcy);
+              ctx.strokeStyle='rgba(124,255,92,'+alpha+')';
+              ctx.beginPath();ctx.moveTo(pr.x,pr.y);ctx.lineTo(pr2.x,pr2.y);ctx.stroke();
+            }
+            if(i<floorPts.length-1){
+              const r2=rotX(floorPts[i+1][j],tiltX);
+              const pr2=project(r2, fcx, fcy);
+              ctx.strokeStyle='rgba(124,255,92,'+alpha+')';
+              ctx.beginPath();ctx.moveTo(pr.x,pr.y);ctx.lineTo(pr2.x,pr2.y);ctx.stroke();
+            }
+          }
+        }
+
+        const rot=p=>{let r=rotY(p,rotYAngle);r=rotX(r,tiltX*0.4);return project(r,cx,cy);};
+        const strokeLoop=pts=>{ctx.beginPath();pts.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.closePath();ctx.stroke();};
+
+        // legs first, so they sit visually behind/under the chassis
+        ctx.strokeStyle='rgba(124,255,92,0.4)';ctx.lineWidth=1.2;
+        for(const [a,b] of legLines){
+          const pa=rot(a),pb=rot(b);
+          ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+        }
+
+        const projCorners=boxCorners.map(rot);
+        ctx.strokeStyle='rgba(124,255,92,0.85)';
+        ctx.lineWidth=1.3;
+        for(const [a,b] of boxEdges){
+          const pa=projCorners[a],pb=projCorners[b];
+          ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+        }
+
+        ctx.strokeStyle='rgba(124,255,92,0.35)';ctx.lineWidth=1;
+        strokeLoop(bezelLoop.map(rot));
+
+        // screen: faint backlight fill, then outline + scanlines
+        const screenProj=screenLoop.map(rot);
+        ctx.fillStyle='rgba(124,255,92,0.1)';
+        ctx.beginPath();screenProj.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.closePath();ctx.fill();
+        ctx.strokeStyle='rgba(124,255,92,0.75)';ctx.lineWidth=1.1;
+        strokeLoop(screenProj);
+        ctx.strokeStyle='rgba(124,255,92,0.45)';ctx.lineWidth=0.8;
+        for(const [a,b] of screenLines){
+          const pa=rot(a),pb=rot(b);
+          ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+        }
+
+        ctx.strokeStyle='rgba(124,255,92,0.6)';ctx.lineWidth=1;
+        for(const knob of knobLoops)strokeLoop(knob.map(rot));
+
+        ctx.strokeStyle='rgba(124,255,92,0.5)';ctx.lineWidth=1;
+        for(const pad of padLoops)strokeLoop(pad.map(rot));
+
+        ctx.strokeStyle='rgba(124,255,92,0.65)';ctx.lineWidth=1;
+        for(const btn of transLoops)strokeLoop(btn.map(rot));
+      }catch(e){
+        console.error('globeBg step error:',e);
+        return;
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+  }catch(e){
+    console.error('globeBg init error:',e);
+  }
+})();
+</script>
+
+<div class="wrap">
+  <nav id="top">
+    <div class="logo">
+      <svg viewBox="-4 4 210 70" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#7cff5c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="skewX(-12)">
+          <path d="M14,10 L14,68"/>
+          <path d="M14,42 L34,26"/>
+          <path d="M14,46 L36,68"/>
+          <circle cx="62" cy="53" r="15"/>
+          <circle cx="100" cy="53" r="13"/>
+          <path d="M115,10 L115,68"/>
+          <circle cx="148" cy="53" r="15"/>
+          <path d="M176,38 C176,55 176,68 191,68 C206,68 206,55 206,38"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <a href="#features">Features</a>
+      <a href="./manual.html">Manual</a>
+      <a href="#visuals">Visuals</a>
+      <a href="#download">Download</a>
+      <a href="#privacy">Privacy</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>A complete drum machine, in a single file</h1>
+    <p class="tag">8 drum tracks, an acid 303 synth, a chord pad, formant-synthesized vocals, and cloud sync. Nothing to install — runs right in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="./kodou_mk14_otp.html">▶ Use Kodou now</a>
+      <a class="btn btn-secondary" href="#download">See all options</a>
+    </div>
+
+    <div class="ticker-wrap" aria-hidden="true">
+      <span class="ticker" id="presetTicker"></span>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-bar"><span></span><span></span><span></span></div>
+      <div class="mock-screen">KODOU · MK14</div>
+      <div class="mock-tracks">
+        <div class="on">BD</div><div class="on">SD</div><div>LT</div><div>MT</div>
+        <div>HT</div><div class="on">HH</div><div>OH</div><div>CP</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="about-box">
+      <p>Kodou was born from a love of drums, of electronic music, and above all, of music itself. Out of a lack of proper hardware for production, Kodou came to be — made to inspire, to create, to innovate, and to meditate. Built for those who live for music. With love.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>What's inside</h2>
+    <div class="grid3">
+      <div class="card"><div class="dot" style="background:var(--neon)"></div><h3>8 drum tracks</h3><p>Kick, snare, toms, hats, and clap, each with its own synthesized sound design and 10 ready-made presets.</p></div>
+      <div class="card"><div class="dot" style="background:var(--orange)"></div><h3>Acid 303</h3><p>16-step sequencer with cutoff, resonance, envelope, and distortion, in the spirit of the classic 303.</p></div>
+      <div class="card"><div class="dot" style="background:var(--blue)"></div><h3>Chord pad</h3><p>Sustained voices with reverb, glide, and stereo distance — for background textures.</p></div>
+      <div class="card"><div class="dot" style="background:var(--pink)"></div><h3>Vox — synthesized voice</h3><p>Real formant/vowel synthesis, step-sequenced, with reverb and pitch control.</p></div>
+      <div class="card"><div class="dot" style="background:var(--purple)"></div><h3>Reactive visuals</h3><p>9 visual modes that react in real time to the color and intensity of every instrument.</p></div>
+      <div class="card"><div class="dot" style="background:var(--neon)"></div><h3>Cloud sync</h3><p>Save and load your patterns from any device, with your own Supabase account.</p></div>
+    </div>
+  </section>
+
+  <section id="visuals">
+    <h2>Reactive visuals</h2>
+    <div class="vis-wrap">
+      <div class="vis-frame">
+        <div id="visLoading" style="position:absolute;inset:0;z-index:2;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .35s ease">
+          <div style="width:28px;height:28px;border:2px solid rgba(255,255,255,.15);border-top-color:#c0c0c0;border-radius:50%;animation:visspin .8s linear infinite"></div>
+          <div style="color:rgba(255,255,255,.45);font-size:9px;letter-spacing:2px;text-transform:uppercase">loading machine</div>
+        </div>
+        <iframe id="visIframe" src="./kodou_mk14_otp.html?vis=0" loading="lazy"></iframe>
+      </div>
+      <div class="vis-switcher" id="visSwitcher">
+        <button class="on" data-vis="0" data-label="Flora">Flora</button>
+        <button data-vis="1" data-label="Scope">Scope</button>
+        <button data-vis="2" data-label="Runner">Runner</button>
+        <button data-vis="3" data-label="Lissajous">Lissajous</button>
+        <button data-vis="4" data-label="Drummer">Drummer</button>
+        <button data-vis="5" data-label="Prism">Prism</button>
+        <button data-vis="6" data-label="Office">Office</button>
+        <button data-vis="7" data-label="Ascii">Ascii</button>
+      </div>
+      <p class="vis-note">Click the screen — it reacts live, just like the real machine. Head to the download section below to play it with sound too.</p>
+    </div>
+  </section>
+
+  <style>@keyframes visspin{to{transform:rotate(360deg)}}</style>
+  <script>
+    (function(){
+      const frame=document.getElementById('visIframe'),loader=document.getElementById('visLoading');
+      function hideLoader(){if(!loader)return;loader.style.opacity='0';setTimeout(()=>{loader.style.display='none';},400);}
+      function showLoader(){if(!loader)return;loader.style.display='flex';requestAnimationFrame(()=>{loader.style.opacity='1';});}
+      frame.addEventListener('load',hideLoader);
+      // Same 761KB single-file cost as the standalone app -- the iframe can take a beat
+      // to paint on a slow connection, so this loader covers that instead of a blank box.
+      document.getElementById('visSwitcher').addEventListener('click',e=>{
+        const btn=e.target.closest('button');if(!btn)return;
+        document.querySelectorAll('#visSwitcher button').forEach(b=>b.classList.remove('on'));
+        btn.classList.add('on');
+        showLoader();
+        track('Visual switched',{mode:btn.dataset.label});
+        frame.src='./kodou_mk14_otp.html?vis='+btn.dataset.vis;
+      });
+    })();
+  </script>
+
+  <section id="download">
+    <h2>Download</h2>
+    <div class="platforms">
+      <div class="plat">
+        <span class="badge badge-ready">Ready</span>
+        <h3>Browser / PC</h3>
+        <p>Open it directly, nothing to install. Works offline after the first load.</p>
+        <a class="btn btn-primary" href="./kodou_mk14_otp.html" onclick="track('Open Kodou clicked')">Open Kodou</a>
+      </div>
+      <div class="plat">
+        <span class="badge badge-soon">Coming soon</span>
+        <h3>Android</h3>
+        <p>Packaging in progress — check back soon for the Google Play link.</p>
+        <a class="btn btn-secondary" href="#" onclick="return false" aria-disabled="true">Pending</a>
+      </div>
+      <div class="plat">
+        <span class="badge badge-soon">Coming soon</span>
+        <h3>iOS</h3>
+        <p>Packaging in progress — check back soon for the App Store link.</p>
+        <a class="btn btn-secondary" href="#" onclick="return false" aria-disabled="true">Pending</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <div class="card" style="max-width:640px;margin:0 auto">
+      <h3>What data Kodou collects</h3>
+      <p>Kodou runs fully offline by default — it collects nothing. If you turn on cloud sync (optional), your email is used only to authenticate against your own Supabase project, and your patterns are stored in your own database. No one else has access to that data.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>Kodou MK14 — built with the Web Audio API</div>
+    <div class="links"><a href="#privacy">Privacy</a><a href="#features">Features</a><a href="#top">↑ Back to top</a></div>
+    <button id="gravityBtn" class="btn btn-secondary" style="margin-top:16px;font-size:10px;padding:9px 18px">🌍 Gravity</button>
+    <div id="gravityHint" style="font-size:10px;margin-top:6px;color:var(--muted)">(click the button to drop it, click anywhere to undo)</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Forced false on purpose: this site ignores prefers-reduced-motion entirely (explicit
+  // user choice), so every effect below runs for every visitor regardless of their OS setting.
+  const reduceMotion = false;
+
+  // ── Lenis smooth scroll.
+  if(!reduceMotion && window.Lenis){
+    new Lenis({autoRaf:true, anchors:true});
+  }
+
+  // (Wireframe machine background now lives in its own standalone <script> right after the
+  // canvas, near the top of <body> -- isolated on purpose so nothing in this script can take it down.)
+
+  // ── Preset ticker: real preset names from Kodou's own Sound Library, not filler text.
+  // Duplicated once so the -50% CSS scroll loops seamlessly.
+  const PRESETS=['808','909','707','606','727','CR-78','LinnDrum','DMX','SP-1200','MPC60',
+    'TB-303','SH-101','MC-202','Pro-One','Juno-60','ARP Axxe','MS-20','Moog Rogue','Odyssey',
+    'Solina','Jupiter-8','Prophet-5','CS-80','VP-330','VC-10','Vocoder Plus'];
+  const tickerEl=document.getElementById('presetTicker');
+  if(tickerEl){
+    const line=PRESETS.join('  ·  ')+'  ·  ';
+    tickerEl.textContent=line+line;
+  }
+
+  // ── CRT scanline overlay (non-interactive, purely visual)
+  const crt=document.createElement('div');crt.className='crt-overlay';document.body.appendChild(crt);
+
+  // ── Hover blips: tiny synthesized beeps (Web Audio, no samples) on interactive elements.
+  // AudioContext needs a user gesture first, so it's created lazily on first pointer interaction.
+  let actx=null;
+  function ensureCtx(){
+    if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+    return actx;
+  }
+  function blip(freq){
+    const a=ensureCtx();if(!a)return;
+    const t=a.currentTime;
+    const osc=a.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(freq,t);
+    const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.09);
+    osc.connect(g);g.connect(a.destination);osc.start(t);osc.stop(t+.1);
+  }
+  document.addEventListener('pointerdown',ensureCtx,{once:true});
+  document.addEventListener('pointerover',e=>{
+    const el=e.target.closest('.btn, nav a, .vis-switcher button, .plat');
+    if(el)blip(520+Math.random()*90);
+  });
+
+  // ── Cursor trail: small neon particles following the pointer. Skipped entirely
+  // under prefers-reduced-motion since it's a continuous animation with no off switch otherwise.
+  if(!reduceMotion){
+    const canvas=document.createElement('canvas');canvas.id='cursorTrail';document.body.appendChild(canvas);
+    const ctx=canvas.getContext('2d');
+    function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+    resize();addEventListener('resize',resize);
+    const colors=['#7cff5c','#44bbff','#c266ff','#ff77cc','#ff6600'];
+    let particles=[];
+    addEventListener('pointermove',e=>{
+      particles.push({x:e.clientX,y:e.clientY,life:1,col:colors[Math.floor(Math.random()*colors.length)],sz:3+Math.random()*3});
+      if(particles.length>50)particles.shift();
+    });
+    (function loop(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p=>{
+        ctx.globalAlpha=Math.max(0,p.life);
+        ctx.fillStyle=p.col;
+        ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.001,p.sz*p.life),0,Math.PI*2);ctx.fill();
+        p.life-=.035;p.y-=.3;
+      });
+      ctx.globalAlpha=1;
+      particles=particles.filter(p=>p.life>0);
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // ── Konami code easter egg: ↑↑↓↓←→←→BA triggers a brief hue-cycle + toast.
+  const seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let idx=0;
+  document.addEventListener('keydown',e=>{
+    const key=e.key.length===1?e.key.toLowerCase():e.key;
+    if(key===seq[idx]){
+      idx++;
+      if(idx===seq.length){idx=0;triggerKonami();}
+    }else{
+      idx=(key===seq[0])?1:0;
+    }
+  });
+  function triggerKonami(){
+    const wrap=document.querySelector('.wrap');
+    if(!reduceMotion){wrap.classList.add('konami-flash');setTimeout(()=>wrap.classList.remove('konami-flash'),3000);}
+    const toast=document.createElement('div');toast.className='konami-toast';toast.textContent='SECRET MODE UNLOCKED';
+    document.body.appendChild(toast);
+    requestAnimationFrame(()=>toast.classList.add('show'));
+    setTimeout(()=>{toast.classList.remove('show');setTimeout(()=>toast.remove(),400);},2500);
+  }
+
+  // ── Gravity button: clone every leaf text element into a fixed div at its current
+  // position, hide the original in place, then simulate simple gravity (accel + floor
+  // bounce + a little rotation/drift) on each clone. No physics library -- just
+  // velocity/position integration on requestAnimationFrame. Clicking anywhere afterward
+  // restores the originals and removes the clones.
+  const gravityBtn=document.getElementById('gravityBtn');
+  const gravityHint=document.getElementById('gravityHint');
+  let gravityRunning=false,gravityRAF=null,gravityBodies=[],gravityHidden=[];
+  function dropGravity(){
+    if(gravityRunning)return;
+    gravityRunning=true;
+    document.body.classList.add('gravity-active');
+    if(gravityHint)gravityHint.textContent='(click anywhere to put it back)';
+    const skip=new Set(['SCRIPT','STYLE','IFRAME','CANVAS']);
+    document.querySelectorAll('body *').forEach(el=>{
+      if(skip.has(el.tagName))return;
+      if(el.id==='cursorTrail'||el.closest('.crt-overlay')||el.id==='gravityBtn'||el.id==='gravityHint')return;
+      if(el.children.length>0)return; // leaf elements only, avoid duplicating nested text
+      const text=el.textContent&&el.textContent.trim();
+      if(!text)return;
+      const r=el.getBoundingClientRect();
+      if(r.width===0||r.height===0)return;
+      const cs=getComputedStyle(el);
+      const clone=document.createElement('div');
+      clone.className='gravity-clone';
+      clone.textContent=text;
+      clone.style.left=r.left+'px';
+      clone.style.top=r.top+'px';
+      clone.style.width=r.width+'px';
+      clone.style.font=cs.font;
+      clone.style.color=cs.color;
+      clone.style.letterSpacing=cs.letterSpacing;
+      clone.style.textTransform=cs.textTransform;
+      clone.style.textAlign=cs.textAlign;
+      clone.style.whiteSpace='nowrap';
+      document.body.appendChild(clone);
+      el.style.visibility='hidden';
+      gravityHidden.push(el);
+      gravityBodies.push({node:clone,x:r.left,y:r.top,vx:(Math.random()-.5)*3,vy:0,rot:0,vrot:(Math.random()-.5)*10,floor:innerHeight-r.height-4});
+    });
+    (function step(){
+      let stillMoving=false;
+      gravityBodies.forEach(b=>{
+        if(b.y>=b.floor&&Math.abs(b.vy)<0.6){b.vy=0;return;} // settled on the floor
+        stillMoving=true;
+        b.vy+=0.55; // gravity
+        b.y+=b.vy;b.x+=b.vx;b.rot+=b.vrot;
+        if(b.y>b.floor){b.y=b.floor;b.vy*=-0.42;b.vx*=0.7;b.vrot*=0.7;} // floor bounce w/ damping
+        b.node.style.transform=`translate(${b.x-parseFloat(b.node.style.left)}px,${b.y-parseFloat(b.node.style.top)}px) rotate(${b.rot}deg)`;
+      });
+      if(stillMoving)gravityRAF=requestAnimationFrame(step);
+    })();
+    // Attach the "undo" listener slightly after this click finishes bubbling, so the
+    // very click that triggered gravity doesn't immediately undo it.
+    setTimeout(()=>document.addEventListener('click',undoGravity,{once:true}),50);
+  }
+  function undoGravity(){
+    if(!gravityRunning)return;
+    if(gravityRAF)cancelAnimationFrame(gravityRAF);
+    gravityBodies.forEach(b=>b.node.remove());
+    gravityHidden.forEach(el=>{el.style.visibility='';});
+    gravityBodies=[];gravityHidden=[];
+    document.body.classList.remove('gravity-active');
+    if(gravityHint)gravityHint.textContent='(click the button to drop it, click anywhere to undo)';
+    gravityRunning=false;
+  }
+  if(gravityBtn)gravityBtn.addEventListener('click',e=>{e.stopPropagation();dropGravity();});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodou MK14 — Full Manual</title>
+<meta name="description" content="Complete manual for Kodou MK14: every track, param, preset, mode and shortcut.">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.25/dist/lenis.css">
+<script src="https://unpkg.com/lenis@1.3.25/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0c0e; --ink:#111318; --dim:#1a1d24; --ridge:#2a2e38;
+    --text:#e8e8ea; --muted:#8a8d97; --hi:#ffffff;
+    --neon:#7cff5c; --neon2:#3d8a2a; --orange:#ff6600; --purple:#c266ff; --blue:#44bbff; --pink:#ff77cc; --red:#ff4444; --yellow:#ffcc00;
+  }
+  *{box-sizing:border-box;cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><circle cx='16' cy='16' r='14' fill='%234da6ff' stroke='%230a2a4d' stroke-width='2'/><circle cx='11' cy='13' r='2' fill='%230a2a4d'/><circle cx='21' cy='13' r='2' fill='%230a2a4d'/><path d='M9 19 Q16 26 23 19' stroke='%230a2a4d' stroke-width='2' fill='none' stroke-linecap='round'/></svg>") 16 16,auto}
+  body{background:var(--bg);color:var(--text);font-family:'DM Mono',Consolas,monospace;margin:0;line-height:1.65}
+  html{background:var(--bg)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--ridge);position:sticky;top:0;background:var(--bg);z-index:10}
+  .logo{display:flex;align-items:center}
+  .logo svg{height:26px;width:auto;display:block}
+  nav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  nav a:hover{color:var(--text)}
+
+  h1{font-size:26px;margin:48px 0 6px;font-weight:500;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 36px;max-width:600px}
+
+  .toc{background:var(--ink);border:1px solid var(--ridge);border-radius:12px;padding:22px 26px;margin-bottom:56px}
+  .toc-h{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:24px;font-size:13px}
+  .toc li{margin-bottom:6px;break-inside:avoid}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--neon)}
+
+  section.man{padding:40px 0;border-top:1px solid var(--ridge)}
+  section.man:first-of-type{border-top:none}
+  h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--hi);margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2 .n{width:26px;height:26px;border-radius:50%;background:var(--dim);border:1px solid var(--neon2);color:var(--neon);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+  h2 .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .lead{color:var(--muted);font-size:13px;margin:0 0 20px;max-width:640px}
+  h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+  p{font-size:13px;margin:0 0 10px}
+  ul,ol.steps{font-size:13px;margin:0 0 14px;padding-left:20px;color:var(--text)}
+  ul li,ol.steps li{margin-bottom:6px}
+  .muted{color:var(--muted)}
+  code{background:var(--dim);border:1px solid var(--ridge);border-radius:4px;padding:1px 6px;font-size:12px}
+  .kbd{display:inline-block;background:var(--dim);border:1px solid var(--ridge);border-bottom-width:2px;border-radius:5px;padding:2px 8px;font-size:11px;color:var(--hi)}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0 20px;font-size:12px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--ridge)}
+  th{color:var(--muted);font-weight:500;letter-spacing:.5px;text-transform:uppercase;font-size:10px}
+  tr:last-child td{border-bottom:none}
+  .swatch{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+
+  details{background:var(--ink);border:1px solid var(--ridge);border-radius:10px;margin-bottom:10px;overflow:hidden}
+  details summary{padding:10px 16px;cursor:pointer;font-size:12px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:'+';color:var(--muted);font-size:14px}
+  details[open] summary::after{content:'–'}
+  details .presets{padding:0 16px 14px}
+  .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;font-size:11.5px;color:var(--muted)}
+  .plist span{color:var(--text)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--ink);border:1px solid var(--ridge);border-radius:10px;padding:16px}
+  .box h4{margin:0 0 6px;font-size:12px;color:var(--hi)}
+  .box p{font-size:12px;color:var(--muted);margin:0}
+
+  .callout{background:var(--dim);border-left:3px solid var(--neon2);border-radius:6px;padding:12px 16px;font-size:12.5px;color:var(--muted);margin:14px 0}
+  .callout.warn{border-left-color:var(--orange)}
+  .callout strong{color:var(--text)}
+
+  footer{padding:40px 0;border-top:1px solid var(--ridge);text-align:center;font-size:11px;color:var(--muted)}
+  footer a{color:var(--muted)}
+
+  @media (max-width:640px){ .toc ol{columns:1} .grid2{grid-template-columns:1fr} }
+
+  #cursorTrail{position:fixed;inset:0;pointer-events:none;z-index:9997}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Separate, non-sticky anchor target: nav below is position:sticky, so its own
+       getBoundingClientRect() always reports "already at the top" once pinned, which
+       made #top scroll-to-anchors compute ~0 distance and appear to do nothing. -->
+  <div id="top"></div>
+  <nav>
+    <div class="logo">
+      <svg viewBox="-4 4 210 70" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#7cff5c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="skewX(-12)">
+          <path d="M14,10 L14,68"/>
+          <path d="M14,42 L34,26"/>
+          <path d="M14,46 L36,68"/>
+          <circle cx="62" cy="53" r="15"/>
+          <circle cx="100" cy="53" r="13"/>
+          <path d="M115,10 L115,68"/>
+          <circle cx="148" cy="53" r="15"/>
+          <path d="M176,38 C176,55 176,68 191,68 C206,68 206,55 206,38"/>
+        </g>
+      </svg>
+    </div>
+    <a href="./index.html">← Back to Kodou</a>
+  </nav>
+
+  <h1>The complete manual</h1>
+  <p class="sub">Every track, parameter, preset, mode and shortcut in Kodou MK14 — pulled directly from the app's own code, not guessed. If something here doesn't match what you see on screen, the app changed and this page needs an update.</p>
+
+  <div class="toc">
+    <div class="toc-h">Contents</div>
+    <ol>
+      <li><a href="#start">1. Getting started</a></li>
+      <li><a href="#transport">2. Transport &amp; global controls</a></li>
+      <li><a href="#patterns">3. Patterns, scenes &amp; song mode</a></li>
+      <li><a href="#drums">4. Drum tracks</a></li>
+      <li><a href="#acid">5. Acid 303 synth</a></li>
+      <li><a href="#vox">6. Vox — voice synth</a></li>
+      <li><a href="#pad">7. Pad</a></li>
+      <li><a href="#visuals">8. Reactive visuals</a></li>
+      <li><a href="#save">9. Save, export &amp; import</a></li>
+      <li><a href="#cloud">10. Cloud sync (optional)</a></li>
+      <li><a href="#settings">11. Settings</a></li>
+      <li><a href="#offline">12. Offline &amp; install</a></li>
+      <li><a href="#shortcuts">13. Keyboard shortcuts</a></li>
+      <li><a href="#privacy">14. Privacy</a></li>
+    </ol>
+  </div>
+
+  <section class="man" id="start">
+    <h2><span class="n">1</span>Getting started</h2>
+    <p class="lead">Kodou is a single HTML file. There's no install, no account, and no server required to make sound.</p>
+    <ol class="steps">
+      <li>Open <code>kodou_mk14_otp.html</code> in any modern browser (Chrome, Edge, Firefox, Safari).</li>
+      <li>Click anywhere on the transport once — browsers block audio until you interact with the page, so the first click "wakes up" the audio engine.</li>
+      <li>Press <strong>Play</strong>. The default pattern loaded is already playing something, so you'll hear it immediately.</li>
+      <li>Everything you do (patterns, presets, settings, cloud login) is saved locally in your browser automatically — closing the tab won't lose your work.</li>
+    </ol>
+    <div class="callout">Nothing you do here reaches a server unless you explicitly turn on Cloud Sync in Settings (see section 10).</div>
+  </section>
+
+  <section class="man" id="transport">
+    <h2><span class="n">2</span>Transport &amp; global controls</h2>
+    <p class="lead">These controls sit at the top and bottom of the screen and affect the whole song, not one track.</p>
+    <table>
+      <tr><th>Control</th><th>Range / values</th><th>What it does</th></tr>
+      <tr><td>BPM</td><td>40–300</td><td>Tempo for the whole sequencer, shown as a live numeric readout.</td></tr>
+      <tr><td>Steps</td><td>1 to 64, any value</td><td>How many steps every track has — drums, Acid, Pad and Vox all reshape to the same length. Above 16, a <strong>Page</strong> selector appears next to it (1–4) — same idea as Elektron gear: the editor always shows one 16-step page at a time instead of one long scrolling grid. While playing, the view follows the playhead across pages automatically, so the pattern reads as one continuous sequence rather than stopping at the edge of a page. You can still click a different page to edit it — the view snaps back to whichever page is actually playing next.</td></tr>
+      <tr><td>Swing</td><td>50%–75%</td><td>Delays every other 16th note for a groovier, less mechanical feel. 50% = straight, no swing.</td></tr>
+      <tr><td>▶ Play / ■ Stop</td><td>—</td><td>Starts/stops the sequencer. Also bound to <span class="kbd">Space</span>.</td></tr>
+      <tr><td>CLR (Clear)</td><td>—</td><td>Wipes the current pattern (drums, acid, pad). An <strong>Undo</strong> button appears for a few seconds right after — use it before it disappears.</td></tr>
+      <tr><td>RND (Randomize)</td><td>—</td><td>Generates a new random pattern. Also randomizes swing (50–66%, kept mild on purpose so it feels groovy rather than broken).</td></tr>
+      <tr><td>● REC</td><td>—</td><td>Records the live master output. Produces <strong>two</strong> files at once when you stop: a real <code>.wav</code> and a compressed <code>.webm</code>/<code>.ogg</code> (whichever your browser supports).</td></tr>
+    </table>
+  </section>
+
+  <section class="man" id="patterns">
+    <h2><span class="n">2</span>Patterns &amp; song mode</h2>
+    <p class="lead">Kodou keeps 4 pattern slots you can jump between live, plus a Song Mode that chains them into a full arrangement.</p>
+    <h3>Pages &amp; pattern slots</h3>
+    <p>Next to the transport there's a single numbered row, plus a small dot indicator beside it:</p>
+    <ul>
+      <li>The numbered row (1–4) is the <strong>pattern</strong> selector — 4 independent pattern banks, always available regardless of how many steps or pages the current one has. Build a verse in one, a chorus in another, and flip live while playing.</li>
+      <li>The dots are the <strong>page</strong> indicator — they only appear once Steps goes past 16 (one dot per 16-step page), and whichever dot is actually playing blinks live, so you can see playback advance from page to page instead of it looking stuck. Dots deliberately carry no numbers, so there's only one numbered sequence on screen.</li>
+    </ul>
+    <p>A page only exists inside whichever pattern you're currently on — switching pattern doesn't change your page count, since each pattern can have its own step length.</p>
+    <h3>Song Mode</h3>
+    <p>Open the <strong>Song</strong> tab to chain patterns together:</p>
+    <ul>
+      <li>Each row picks a pattern and a repeat count (how many times it loops before advancing).</li>
+      <li>Every row also stores its own per-track mute state, so the same pattern can sound different each time it's used in the song (e.g. drums-only on the first pass, full mix on the second).</li>
+      <li>Add rows with <strong>+ Add Row</strong>; a progress bar shows where you are in the song while it plays.</li>
+    </ul>
+  </section>
+
+  <section class="man" id="drums">
+    <h2><span class="n">3</span><span class="dot" style="background:#c0c0c0"></span>Drum tracks</h2>
+    <p class="lead">8 tracks, each independently sequenced, each with its own synthesis engine (not samples) and its own set of parameters.</p>
+    <table>
+      <tr><th>Track</th><th>Role</th><th>Engines</th><th>Editable params</th></tr>
+      <tr><td><span class="swatch" style="background:#c0c0c0"></span>BD</td><td>Kick</td><td>909 Kick, Analog, Deep, Punchy</td><td>Tune, Decay, Drive, Noise</td></tr>
+      <tr><td><span class="swatch" style="background:#ff4422"></span>SD</td><td>Snare</td><td>909 Snr, Rim, Tight, Electro</td><td>Tune, Decay, Noise, Tone</td></tr>
+      <tr><td><span class="swatch" style="background:#00e8aa"></span>LT</td><td>Low tom</td><td>Tom, Bongo, Conga, Pdrop</td><td>Tune, Decay</td></tr>
+      <tr><td><span class="swatch" style="background:#00e8aa"></span>MT</td><td>Mid tom</td><td>Tom, Bongo, Conga, Pdrop</td><td>Tune, Decay</td></tr>
+      <tr><td><span class="swatch" style="background:#00e8aa"></span>HT</td><td>High tom</td><td>Tom, Bongo, Conga, Pdrop</td><td>Tune, Decay</td></tr>
+      <tr><td><span class="swatch" style="background:#aa55ff"></span>HH</td><td>Closed hat</td><td>909 HH, Metal, Crispy, Open</td><td>Tune, Decay</td></tr>
+      <tr><td><span class="swatch" style="background:#aa55ff"></span>OH</td><td>Open hat</td><td>909 OH, Long, Cymbal, Crash</td><td>Tune, Decay</td></tr>
+      <tr><td><span class="swatch" style="background:#ff9900"></span>CP</td><td>Clap</td><td>909 Clap, Snap, Tight, Hand</td><td>Tune, Decay, Noise</td></tr>
+    </table>
+    <h3>Per-track controls</h3>
+    <ul>
+      <li><strong>Mute</strong> — silences that track without erasing its pattern.</li>
+      <li><strong>Solo</strong> — plays only that track, dimming the rest. Only one track can be soloed at a time.</li>
+      <li><strong>Pan</strong> — stereo position knob, independent per track (drums, Acid, Pad and Vox all have their own pan).</li>
+    </ul>
+    <h3>Sound Library — 10 presets per drum</h3>
+    <p class="muted">Open Settings → Sound Library, pick an instrument, click a preset name to preview and apply it instantly.</p>
+    <details><summary>BD presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span><span>Tape Kit</span></div></div></details>
+    <details><summary>SD presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span><span>Tape Kit</span></div></div></details>
+    <details><summary>LT presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span></div></div></details>
+    <details><summary>MT presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span></div></div></details>
+    <details><summary>HT presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span></div></div></details>
+    <details><summary>HH presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span><span>Tape Kit</span></div></div></details>
+    <details><summary>OH presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span><span>Tape Kit</span></div></div></details>
+    <details><summary>CP presets</summary><div class="presets"><div class="plist"><span>808</span><span>909</span><span>707</span><span>606</span><span>727</span><span>CR-78</span><span>LinnDrum</span><span>DMX</span><span>SP-1200</span><span>MPC60</span><span>Tape Kit</span></div></div></details>
+  </section>
+
+  <section class="man" id="acid">
+    <h2><span class="n">4</span><span class="dot" style="background:#ff6600"></span>Acid 303 synth</h2>
+    <p class="lead">A melodic bassline synth in the spirit of the classic 303, with its own step sequencer under the Synth tab.</p>
+    <ol class="steps">
+      <li>Tap an empty step to add a note.</li>
+      <li>Tap an already-lit step again to open its editor: note, octave, accent and slide.</li>
+      <li><strong>Accent</strong> makes that note louder/sharper; <strong>slide</strong> glides pitch into the next note (the classic acid "wow").</li>
+    </ol>
+    <h3>Parameters</h3>
+    <ul>
+      <li><strong>Cutoff</strong> — filter brightness</li>
+      <li><strong>Resonance</strong> — filter emphasis/squelch around the cutoff point</li>
+      <li><strong>Envmod</strong> — how much the filter envelope sweeps the cutoff per note</li>
+      <li><strong>Decay</strong> — how long each note rings out</li>
+      <li><strong>Distortion</strong> — analog-style grit/saturation</li>
+      <li><strong>Vol</strong> — overall level for the Acid voice</li>
+    </ul>
+    <details><summary>Acid presets (10)</summary><div class="presets"><div class="plist"><span>TB-303</span><span>SH-101</span><span>MC-202</span><span>Pro-One</span><span>Juno-60</span><span>ARP Axxe</span><span>MS-20</span><span>Moog Rogue</span><span>Odyssey</span><span>SH-2</span></div></div></details>
+  </section>
+
+  <section class="man" id="vox">
+    <h2><span class="n">5</span><span class="dot" style="background:#ff77cc"></span>Vox — voice synth</h2>
+    <p class="lead">A real formant/vowel synth — it sounds vowel-like because it's shaping oscillators with bandpass filters tuned to vowel formants, not because it's playing back a sample.</p>
+    <ol class="steps">
+      <li>Tap a step to add a note; tap it again to choose note, octave, <strong>vowel</strong>, accent and slide.</li>
+      <li>Vowel options: <strong>Ah, Eh, Ee, Oh, Oo</strong>.</li>
+    </ol>
+    <h3>Parameters</h3>
+    <ul>
+      <li><strong>Vol</strong> — overall level</li>
+      <li><strong>Reverb</strong> — send amount to the shared reverb</li>
+      <li><strong>Formant</strong> — shifts the vowel character: lower = deeper voice, higher = smaller/chipmunk-like</li>
+      <li><strong>Glide</strong> — portamento between notes</li>
+    </ul>
+    <details><summary>Vox presets (12)</summary><div class="presets"><div class="plist"><span>VP-330</span><span>VC-10</span><span>SVC-350</span><span>EMS Vocoder</span><span>Solina Vocoder</span><span>VP-9000</span><span>Boss VO-1</span><span>Synthi Vocoder</span><span>Moog Vocoder</span><span>Vocoder Plus</span><span>Warped Choir</span><span>Tape Voice</span></div></div></details>
+  </section>
+
+  <section class="man" id="pad">
+    <h2><span class="n">6</span><span class="dot" style="background:#44bbff"></span>Pad</h2>
+    <p class="lead">Sustained chord voices for background texture — the part that fills space behind the rhythm section.</p>
+    <ul>
+      <li>Tap a step to toggle it on/off.</li>
+      <li><strong>Hold</strong> a step to pick which chord plays there.</li>
+      <li><strong>Loop Infinite</strong> makes the pad drone continuously instead of just on scheduled steps.</li>
+    </ul>
+    <h3>Parameters</h3>
+    <ul>
+      <li><strong>Vol</strong>, <strong>Reverb</strong>, <strong>Glide</strong> (portamento between chords), <strong>Distance</strong> (stereo width/sense of space)</li>
+    </ul>
+    <details><summary>Pad presets (13)</summary><div class="presets"><div class="plist"><span>Solina</span><span>Juno-106</span><span>Jupiter-8</span><span>CS-80</span><span>Prophet-5</span><span>Polymoog</span><span>OB-Xa</span><span>Memorymoog</span><span>Matrix-12</span><span>Wavestation</span><span>Melissa Juice</span><span>Tape Wow</span><span>Mellotron Fog</span></div></div></details>
+  </section>
+
+  <section class="man" id="visuals">
+    <h2><span class="n">7</span><span class="dot" style="background:#c266ff"></span>Reactive visuals</h2>
+    <p class="lead">9 visual modes, each reacting live to the color and intensity of whichever instrument is playing. Tapping the screen does something different in every mode.</p>
+    <table>
+      <tr><th>Mode</th><th>What tapping does</th></tr>
+      <tr><td>Flora</td><td>Grows/reacts to hits</td></tr>
+      <tr><td>Scope</td><td>Reactive waveform — tap/click cycles the line style (glow, dashed, dotted, thick, filled)</td></tr>
+      <tr><td>Runner</td><td>Interactive runner-style visual</td></tr>
+      <tr><td>Lissajous</td><td>An XY oscilloscope figure — kick and acid drive the horizontal sweep, snare/hat/clap drive the vertical. Tap/click steps through 5 frequency ratios, each tracing a different closed loop.</td></tr>
+      <tr><td>Drummer</td><td>A drummer on an island, water on both sides, playing along with the active drum hits. Tap/click splashes the waves.</td></tr>
+      <tr><td>Prism</td><td>Projection-style visual (like the classic Winamp/MilkDrop style) — tap/click to switch to the next preset. Stays on whichever one you land on.</td></tr>
+      <tr><td>Office</td><td>A full-screen spreadsheet that starts empty — the beat gradually lights up cells into a silhouette (circle, diamond, cross, heart...), and fades if nothing plays. Tap/click starts a new silhouette.</td></tr>
+      <tr><td>Ascii</td><td>A dancing silhouette rendered as a coarse grid of dots, low-fi dot-matrix style — the figure moves continuously and reacts harder to kicks/snares. Tap/click makes it jump.</td></tr>
+      <tr><td>Cards</td><td>Poker cards cut into star shapes, bouncing DVD-screensaver style — color, rank, and suit all cycle every time one hits a wall of the screen (occasionally landing on a Joker instead). Drum hits nudge speed and size. Tap/click adds another bouncing star card, up to 14 at once.</td></tr>
+    </table>
+    <p>Switch between the 9 modes using the row of icon buttons above the screen — click one to jump to it instantly, even mid-pattern. On narrow screens that row scrolls sideways if it doesn't all fit.</p>
+  </section>
+
+  <section class="man" id="save">
+    <h2><span class="n">8</span>Save, export &amp; import</h2>
+    <h3>Local slots</h3>
+    <ul>
+      <li>The <strong>Save</strong> tab holds 8 project slots stored on this device — no account needed.</li>
+      <li>Saving into an occupied slot asks for confirmation first, so you can't overwrite a project by accident.</li>
+    </ul>
+    <h3>Export / Import (patterns)</h3>
+    <ul>
+      <li><strong>Export</strong> writes a <code>.json</code> file with your full project — share it or back it up.</li>
+      <li><strong>Import</strong> loads a <code>.json</code> file back in.</li>
+    </ul>
+    <h3>Export (audio)</h3>
+    <p>Pressing <strong>● REC</strong> then <strong>■ STOP</strong> renders the live master output to two files simultaneously: a real 16-bit <code>.wav</code> (hand-encoded, not converted) and a compressed <code>.webm</code>/<code>.ogg</code> for quick sharing.</p>
+  </section>
+
+  <section class="man" id="cloud">
+    <h2><span class="n">9</span>Cloud sync (optional)</h2>
+    <p class="lead">Fully optional. Kodou works completely offline without ever touching this section.</p>
+    <ol class="steps">
+      <li>Open Settings and paste your own <strong>Supabase Project URL</strong> and <strong>Anon Key</strong> (from a Supabase project you control), then <strong>Save connection</strong>.</li>
+      <li>Enter your email and tap <strong>Send login code</strong> — a 6-digit code is emailed to you (no magic-link redirect needed, so it also works when Kodou is opened as a plain local file).</li>
+      <li>Enter the code and tap <strong>Verify code</strong> to sign in.</li>
+      <li>Once signed in, <strong>☁ Save current pattern to cloud</strong> pushes your active pattern to your own database; your saved patterns list appears below it to reload on any device.</li>
+      <li><strong>Sign out</strong> disconnects without deleting anything from your database.</li>
+    </ol>
+    <div class="callout">Your patterns are stored in <em>your own</em> Supabase project. Nobody else — including us — has access to that data.</div>
+  </section>
+
+  <section class="man" id="settings">
+    <h2><span class="n">10</span>Settings</h2>
+    <ul>
+      <li><strong>Master Vol</strong> — overall output loudness.</li>
+      <li><strong>Limiter</strong> — a compressor that keeps loud mixes from clipping/distorting. Leave it on unless you specifically want a harsher, unlimited signal.</li>
+      <li><strong>Sound Library</strong> — browse and apply all 100 presets (10 per instrument × 10 instruments: 8 drums + Acid + Pad + Vox).</li>
+      <li><strong>Theme</strong> — pick the machine's visual style: <strong>OG</strong> (the default look), <strong>Phosphor</strong> (green monochrome CRT terminal), or <strong>Mono</strong> (ultra-minimal black-on-white). Your choice is remembered on this device. The page backdrop (black sky + clouds) and the reactive visuals (Flora, Scope, Runner, etc.) always keep their own look regardless of theme — only the machine itself changes.</li>
+    </ul>
+  </section>
+
+  <section class="man" id="offline">
+    <h2><span class="n">11</span>Offline &amp; install</h2>
+    <p>Kodou registers a service worker that caches the whole app after the first load, so it keeps working offline afterward.</p>
+    <div class="callout warn"><strong>Note:</strong> this only activates over HTTPS or localhost. If you just double-click the file and open it as a plain <code>file://</code> page, the browser skips service-worker registration silently — that's expected behavior, not a bug, and the app still works fully in that mode, it just won't pre-cache for offline use the same way.</div>
+  </section>
+
+  <section class="man" id="shortcuts">
+    <h2><span class="n">12</span>Keyboard shortcuts</h2>
+    <table>
+      <tr><th>Key</th><th>Action</th></tr>
+      <tr><td><span class="kbd">Space</span></td><td>Play / Pause (ignored while typing in a text field)</td></tr>
+    </table>
+  </section>
+
+  <section class="man" id="privacy">
+    <h2><span class="n">13</span>Privacy</h2>
+    <p>Kodou runs fully offline by default and collects nothing. If you turn on Cloud Sync, your email is used only to authenticate against your own Supabase project, and your patterns live in your own database — no one else has access to that data.</p>
+  </section>
+
+  <footer>
+    <div>Kodou MK14 — built with the Web Audio API</div>
+    <div style="margin-top:8px"><a href="./index.html">← Back to Kodou</a> · <a href="#top">↑ Back to top</a></div>
+  </footer>
+</div>
+
+<script>
+  // Forced false on purpose, matching index.html: this site ignores prefers-reduced-motion
+  // entirely (explicit choice), so these effects run for every visitor regardless of their
+  // OS setting. Manual.html used to gate on it, which is why the cursor trail (and Lenis)
+  // silently never appeared for anyone with that OS setting on -- inconsistent with the rest
+  // of the site's stated behavior.
+  const reduceMotion = false;
+
+  // Lenis smooth scroll.
+  if(!reduceMotion && window.Lenis){
+    new Lenis({autoRaf:true, anchors:true});
+  }
+
+  // Cursor trail: same neon-particle effect as index.html, so it doesn't disappear
+  // the moment a visitor clicks through to the manual.
+  if(!reduceMotion){
+    const canvas=document.createElement('canvas');canvas.id='cursorTrail';document.body.appendChild(canvas);
+    const ctx=canvas.getContext('2d');
+    function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+    resize();addEventListener('resize',resize);
+    const colors=['#7cff5c','#44bbff','#c266ff','#ff77cc','#ff6600'];
+    let particles=[];
+    addEventListener('pointermove',e=>{
+      particles.push({x:e.clientX,y:e.clientY,life:1,col:colors[Math.floor(Math.random()*colors.length)],sz:3+Math.random()*3});
+      if(particles.length>50)particles.shift();
+    });
+    (function loop(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p=>{
+        ctx.globalAlpha=Math.max(0,p.life);
+        ctx.fillStyle=p.col;
+        ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.001,p.sz*p.life),0,Math.PI*2);ctx.fill();
+        p.life-=.035;p.y-=.3;
+      });
+      ctx.globalAlpha=1;
+      particles=particles.filter(p=>p.life>0);
+      requestAnimationFrame(loop);
+    })();
+  }
+</script>
+
+</body>
+</html>
