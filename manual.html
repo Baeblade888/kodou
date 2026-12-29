@@ -136,9 +136,9 @@
       <li>Open <code>kodou_mk14_otp.html</code> in any modern browser (Chrome, Edge, Firefox, Safari).</li>
       <li>Click anywhere on the transport once — browsers block audio until you interact with the page, so the first click "wakes up" the audio engine.</li>
       <li>Press <strong>Play</strong>. The default pattern loaded is already playing something, so you'll hear it immediately.</li>
-      <li>Everything you do (patterns, presets, settings, cloud login) is saved locally in your browser automatically — closing the tab won't lose your work.</li>
+      <li>Everything you do (patterns, presets, settings, cloud login) is saved locally in your browser automatically — closing the tab won't lose your work. <strong>↺ Start over</strong> in the Save tab brings back the factory pattern.</li>
     </ol>
-    <div class="callout">Nothing you do here reaches a server unless you explicitly turn on Cloud Sync in Settings (see section 10).</div>
+    <div class="callout">Nothing you do here reaches a server except anonymous visit counts (see Privacy), unless you explicitly set up Cloud Sync in the Save tab.</div>
   </section>
 
   <section class="man" id="transport">
@@ -284,6 +284,8 @@
       <li>The <strong>Save</strong> tab holds 8 project slots stored on this device — no account needed.</li>
       <li>Saving into an occupied slot asks for confirmation first, so you can't overwrite a project by accident.</li>
     </ul>
+    <h3>Share by link</h3>
+    <p>Press <strong>Share</strong> next to REC. On a phone it opens the share sheet; on a computer it copies a link. All 4 patterns, the song, the sounds, swing and mutes travel inside the link, so it needs no account. Opening someone's link never replaces your own project, and changes you make to it are kept separately.</p>
     <h3>Export / Import (patterns)</h3>
     <ul>
       <li><strong>Export</strong> writes a <code>.json</code> file with your full project — share it or back it up.</li>
@@ -297,7 +299,7 @@
     <h2><span class="n">9</span>Cloud sync (optional)</h2>
     <p class="lead">Fully optional. Kodou works completely offline without ever touching this section.</p>
     <ol class="steps">
-      <li>Open Settings and paste your own <strong>Supabase Project URL</strong> and <strong>Anon Key</strong> (from a Supabase project you control), then <strong>Save connection</strong>.</li>
+      <li>In the <strong>Save</strong> tab open <strong>Advanced</strong> and paste your own <strong>Supabase Project URL</strong> and <strong>Anon Key</strong> (from a Supabase project you control), then <strong>Save connection</strong>.</li>
       <li>Enter your email and tap <strong>Send login code</strong> — a 6-digit code is emailed to you (no magic-link redirect needed, so it also works when Kodou is opened as a plain local file).</li>
       <li>Enter the code and tap <strong>Verify code</strong> to sign in.</li>
       <li>Once signed in, <strong>☁ Save current pattern to cloud</strong> pushes your active pattern to your own database; your saved patterns list appears below it to reload on any device.</li>
@@ -311,7 +313,7 @@
     <ul>
       <li><strong>Master Vol</strong> — overall output loudness.</li>
       <li><strong>Limiter</strong> — a compressor that keeps loud mixes from clipping/distorting. Leave it on unless you specifically want a harsher, unlimited signal.</li>
-      <li><strong>Sound Library</strong> — browse and apply all 100 presets (10 per instrument × 10 instruments: 8 drums + Acid + Pad + Vox).</li>
+      <li><strong>Sound Library</strong> — browse and apply all 120 presets (10 to 13 per instrument: 8 drums, Acid, Pad and Vox).</li>
       <li><strong>Theme</strong> — pick the machine's visual style: <strong>OG</strong> (the default look), <strong>Phosphor</strong> (green monochrome CRT terminal), or <strong>Mono</strong> (ultra-minimal black-on-white). Your choice is remembered on this device. The page backdrop (black sky + clouds) and the reactive visuals (Flora, Scope, Runner, etc.) always keep their own look regardless of theme — only the machine itself changes.</li>
     </ul>
   </section>
@@ -332,7 +334,7 @@
 
   <section class="man" id="privacy">
     <h2><span class="n">13</span>Privacy</h2>
-    <p>Kodou runs fully offline by default and collects nothing. If you turn on Cloud Sync, your email is used only to authenticate against your own Supabase project, and your patterns live in your own database — no one else has access to that data.</p>
+    <p>Your music stays in your browser: Kodou has no server that stores it. A share link carries the loop inside the link itself, so anyone you give it to can open it and nobody else sees it. The site uses Plausible, which is cookie-free, to count visits and a few button presses. Fonts and some page scripts load from Google Fonts, unpkg and jsDelivr. Optional cloud sync talks only to a Supabase project you own.</p>
   </section>
 
   <footer>

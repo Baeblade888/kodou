@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kodou MK14">
 <meta property="og:title" content="Kodou MK14 — drum machine in your browser">
-<meta property="og:description" content="Drum machine, acid synth, pad, and synthesized voice. 100% real-time synthesis, zero samples, nothing to install.">
+<meta property="og:description" content="120 synthesized sounds, zero samples. Open it and play, then share your loop as a link.">
 <!-- Most crawlers (Twitter/X, Discord, Slack) require an absolute URL here, not relative
      -- update the domain below to match your real one once deployed. -->
 <meta property="og:image" content="https://baeblade888.github.io/kodou/kodou_og.png">
@@ -22,12 +22,13 @@
 <meta property="og:url" content="https://baeblade888.github.io/kodou/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kodou MK14 — drum machine in your browser">
-<meta name="twitter:description" content="Drum machine, acid synth, pad, and synthesized voice. 100% real-time synthesis, zero samples, nothing to install.">
+<meta name="twitter:description" content="120 synthesized sounds, zero samples. Open it and play, then share your loop as a link.">
 <meta name="twitter:image" content="https://baeblade888.github.io/kodou/kodou_og.png">
 <!-- PWA manifest, linked from the marketing page too, not just the app file. Its
      start_url points at kodou_mk14_otp.html directly, so "Add to Home Screen" from
      here launches the real instrument, not a shell of the landing page. -->
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Kodou%20MK14%22%2C%20%22short_name%22%3A%20%22Kodou%20MK14%22%2C%20%22description%22%3A%20%22Kodou%20MK14%20drum%20machine%22%2C%20%22start_url%22%3A%20%22./kodou_mk14_otp.html%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23000000%22%2C%20%22theme_color%22%3A%20%22%23000000%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA1MDUwNSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMGMwYzAiIHN0cm9rZS13aWR0aD0iMTAiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMGMwYzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ%2BPC9zdmc%2B%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA1MDUwNSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMGMwYzAiIHN0cm9rZS13aWR0aD0iMTAiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMGMwYzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ%2BPC9zdmc%2B%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzA1MDUwNSIvPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSI0OTYiIGhlaWdodD0iNDk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNjMGMwYzAiIHN0cm9rZS13aWR0aD0iMTAiLz48dGV4dCB4PSIyNTYiIHk9IjMyMCIgZm9udC1mYW1pbHk9Im1vbm9zcGFjZSIgZm9udC1zaXplPSIyNjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMGMwYzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPks8L3RleHQ%2BPC9zdmc%2B%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
 <meta name="theme-color" content="#000000">
 <!-- Analytics: privacy-respecting, no cookies. Same placeholder domain as the app file --
      create a free account at https://plausible.io (or self-host), register your real
@@ -81,7 +82,23 @@
   .mock-screen{background:#000;border-radius:8px;height:90px;display:flex;align-items:center;justify-content:center;color:var(--neon);font-size:10px;letter-spacing:3px;margin-bottom:14px}
   .mock-tracks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
   .mock-tracks div{background:var(--dim);border:1px solid var(--ridge);border-radius:6px;height:34px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted)}
-  .mock-tracks div.on{border-color:var(--neon);color:var(--neon)}
+  .mock-tracks div{transition:background .12s,color .12s,border-color .12s}
+  .mock-tracks div.on{border-color:var(--neon);color:#0a1a05;background:var(--neon);transition:none}
+  button.btn{font-family:inherit}
+  .demo-bar{height:3px;max-width:320px;margin:18px auto 0;background:var(--ridge);border-radius:2px;overflow:hidden}
+  .demo-bar div{height:100%;width:0;background:var(--neon)}
+  .demo-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+  .demo-note a{color:var(--neon)}
+  @media(max-width:560px){
+    nav{flex-direction:column;gap:12px}
+    nav a{margin:0 6px;font-size:11px;letter-spacing:.5px}
+    .hero{padding:44px 0 40px}
+    .hero h1{font-size:22px;letter-spacing:0;line-height:1.4}
+    #vantaBg{opacity:.35}
+    .vis-wrap .vis-frame{height:142px}
+    .cta-row .btn{flex:1 1 100%;justify-content:center}
+    section{padding:48px 0}
+  }
 
   section{padding:64px 0;border-top:1px solid var(--ridge)}
   #about{border-top:none;padding-top:0;padding-bottom:56px}
@@ -408,32 +425,72 @@
       <a href="#features">Features</a>
       <a href="./manual.html">Manual</a>
       <a href="#visuals">Visuals</a>
-      <a href="#download">Download</a>
+      <a href="#download">Get it</a>
       <a href="#privacy">Privacy</a>
     </div>
   </nav>
 
   <div class="hero">
-    <h1>A complete drum machine, in a single file</h1>
-    <p class="tag">8 drum tracks, an acid 303 synth, a chord pad, formant-synthesized vocals, and cloud sync. Nothing to install — runs right in your browser.</p>
+    <h1>120 synthesized sounds.<br>Zero samples. Open and play.</h1>
+    <p class="tag">Drums, acid synth, chord pad and a singing voice, running in your browser. No install, no account. Make a loop and send it as a link.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="./kodou_mk14_otp.html">▶ Use Kodou now</a>
-      <a class="btn btn-secondary" href="#download">See all options</a>
+      <button class="btn btn-primary" id="demoBtn" type="button" aria-label="Play a 20 second demo">▶ Hear it · 20 s</button>
+      <a class="btn btn-secondary" href="./kodou_mk14_otp.html" onclick="track('Open Kodou clicked')">Open Kodou</a>
     </div>
+    <div class="demo-bar" aria-hidden="true"><div id="demoProg"></div></div>
+    <p class="demo-note">Made entirely in Kodou. <a href="./kodou_mk14_otp.html#p=E9IGxoAGQKUATABi0DIAtADwA3ZAKoJYoAjANxQBzAWl-MoAHoztgBVXxRQB4AUADg-DQ5ggBsKoCh-WeZBkyMiMqvrspNLIyOAAAiIiIiAAAAAAAAAAAAAAAAAAAAAAiIiIiAAAAAAAAAADJmUZIgmSGTLkylREkKmVRUjJYIXMuiSWyXIAAAAAAAAAACIiIiIAAAAAAAAAAAABAAEAAEAAZmZmZkiIiIiCAgICMmZRkiCZIZMuTKVESQqZVFSMlghcy6JJbJcjwAAAAAAAAABEREREAAAAAAAAAAAAAgAAAACAAUzMzMyRERERBAQEBOTMoyRBMkMmXJlKiJIVMqipGSwQuZdEktkuRYAAAADLACDYCjQKsAKNgJOAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAYAAEQAQgAlms" onclick="track('Demo loop opened')">Open this exact loop and change it →</a></p>
+    <audio id="demoAudio" src="./kodou_demo.mp3" preload="none"></audio>
 
     <div class="ticker-wrap" aria-hidden="true">
       <span class="ticker" id="presetTicker"></span>
     </div>
 
-    <div class="mock" aria-hidden="true">
+    <div class="mock" id="demoMock" aria-hidden="true">
       <div class="mock-bar"><span></span><span></span><span></span></div>
       <div class="mock-screen">KODOU · MK14</div>
       <div class="mock-tracks">
-        <div class="on">BD</div><div class="on">SD</div><div>LT</div><div>MT</div>
-        <div>HT</div><div class="on">HH</div><div>OH</div><div>CP</div>
+        <div>BD</div><div>MT</div><div>HT</div><div>HH</div>
+        <div>OH</div><div>CP</div><div>PAD</div><div>VOX</div>
       </div>
     </div>
   </div>
+
+<script>
+// Hero demo. kodou_demo.mp3 is rendered from Kodou's own engine, and the lit pads below it
+// follow the real pattern, so what you see is what the machine is playing.
+(function(){
+  const btn=document.getElementById('demoBtn'),au=document.getElementById('demoAudio'),prog=document.getElementById('demoProg');
+  const pads=[...document.querySelectorAll('#demoMock .mock-tracks div')],screen=document.querySelector('#demoMock .mock-screen');
+  const STEP=60/122/4,LAST=160; // seconds per 16th, total steps
+  const beat=s=>s%4===0,off=s=>s%4===2,hat=s=>s%4===0||s%4===3,clap=s=>s%8===4;
+  const no=()=>false;
+  // Same order as the pads: BD MT HT HH OH CP PAD VOX. One entry per 32-step section.
+  const A=[beat,no,no,off,no,no,no,no];
+  const B=[beat,s=>s===13||s===29,s=>s===15||s===31,hat,off,clap,s=>s===0,no];
+  const C=[beat,s=>s===13,s=>s===15||s===30,hat,off,s=>clap(s)||s===31,s=>s===0,s=>[0,6,12,16,22,28].includes(s)];
+  const SECTIONS=[A,B,B,C,C];
+  let raf=0;
+  function draw(){
+    const k=Math.floor((au.currentTime-.02)/STEP),sec=SECTIONS[Math.floor(k/32)];
+    pads.forEach((p,i)=>p.classList.toggle('on',!!sec&&k<LAST&&sec[i](k%32)));
+    prog.style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';
+    raf=requestAnimationFrame(draw);
+  }
+  function stopped(){
+    cancelAnimationFrame(raf);window.demoPlaying=false;
+    pads.forEach(p=>p.classList.remove('on'));prog.style.width='0';
+    btn.textContent='▶ Hear it · 20 s';screen.textContent='KODOU · MK14';
+  }
+  btn.addEventListener('click',()=>{
+    if(!au.paused){au.pause();return;}
+    au.currentTime=0;
+    au.play().then(()=>track('Demo played')).catch(()=>{btn.textContent="Couldn't play audio";});
+  });
+  au.addEventListener('playing',()=>{window.demoPlaying=true;btn.textContent='■ Stop';screen.textContent='122 BPM · A MINOR';cancelAnimationFrame(raf);draw();});
+  au.addEventListener('pause',stopped);
+  au.addEventListener('ended',()=>{track('Demo finished');stopped();});
+})();
+</script>
 
   <section id="about">
     <div class="about-box">
@@ -449,7 +506,7 @@
       <div class="card"><div class="dot" style="background:var(--blue)"></div><h3>Chord pad</h3><p>Sustained voices with reverb, glide, and stereo distance — for background textures.</p></div>
       <div class="card"><div class="dot" style="background:var(--pink)"></div><h3>Vox — synthesized voice</h3><p>Real formant/vowel synthesis, step-sequenced, with reverb and pitch control.</p></div>
       <div class="card"><div class="dot" style="background:var(--purple)"></div><h3>Reactive visuals</h3><p>9 visual modes that react in real time to the color and intensity of every instrument.</p></div>
-      <div class="card"><div class="dot" style="background:var(--neon)"></div><h3>Cloud sync</h3><p>Save and load your patterns from any device, with your own Supabase account.</p></div>
+      <div class="card"><div class="dot" style="background:var(--neon)"></div><h3>Share by link</h3><p>Your whole loop travels inside the link. Whoever opens it can play it, change it and send it back. No account.</p></div>
     </div>
   </section>
 
@@ -472,8 +529,9 @@
         <button data-vis="5" data-label="Prism">Prism</button>
         <button data-vis="6" data-label="Office">Office</button>
         <button data-vis="7" data-label="Ascii">Ascii</button>
+        <button data-vis="8" data-label="Cards">Cards</button>
       </div>
-      <p class="vis-note">Click the screen — it reacts live, just like the real machine. Head to the download section below to play it with sound too.</p>
+      <p class="vis-note">Click the screen — it reacts live, just like the real machine. <a href="./kodou_mk14_otp.html" style="color:var(--neon)">Open Kodou</a> to play it with sound.</p>
     </div>
   </section>
 
@@ -498,25 +556,17 @@
   </script>
 
   <section id="download">
-    <h2>Download</h2>
+    <h2>Get it</h2>
     <div class="platforms">
       <div class="plat">
-        <span class="badge badge-ready">Ready</span>
-        <h3>Browser / PC</h3>
-        <p>Open it directly, nothing to install. Works offline after the first load.</p>
+        <h3>Computer</h3>
+        <p>Open it in Chrome, Edge, Firefox or Safari. Works offline after the first visit.</p>
         <a class="btn btn-primary" href="./kodou_mk14_otp.html" onclick="track('Open Kodou clicked')">Open Kodou</a>
       </div>
       <div class="plat">
-        <span class="badge badge-soon">Coming soon</span>
-        <h3>Android</h3>
-        <p>Packaging in progress — check back soon for the Google Play link.</p>
-        <a class="btn btn-secondary" href="#" onclick="return false" aria-disabled="true">Pending</a>
-      </div>
-      <div class="plat">
-        <span class="badge badge-soon">Coming soon</span>
-        <h3>iOS</h3>
-        <p>Packaging in progress — check back soon for the App Store link.</p>
-        <a class="btn btn-secondary" href="#" onclick="return false" aria-disabled="true">Pending</a>
+        <h3>Phone &amp; tablet</h3>
+        <p>Open it, then choose “Add to Home Screen” in your browser menu. It launches full screen, like an app.</p>
+        <a class="btn btn-secondary" href="./kodou_mk14_otp.html" onclick="track('Open Kodou clicked')">Open on this device</a>
       </div>
     </div>
   </section>
@@ -525,13 +575,13 @@
     <h2>Privacy</h2>
     <div class="card" style="max-width:640px;margin:0 auto">
       <h3>What data Kodou collects</h3>
-      <p>Kodou runs fully offline by default — it collects nothing. If you turn on cloud sync (optional), your email is used only to authenticate against your own Supabase project, and your patterns are stored in your own database. No one else has access to that data.</p>
+      <p>Your music stays in your browser: Kodou has no server that stores it. A share link carries the loop inside the link itself, so anyone you give it to can open it and nobody else sees it. The site uses Plausible, which is cookie-free, to count visits and a few button presses. Fonts and some page scripts load from Google Fonts, unpkg and jsDelivr. Optional cloud sync talks only to a Supabase project you own.</p>
     </div>
   </section>
 
   <footer>
-    <div>Kodou MK14 — built with the Web Audio API</div>
-    <div class="links"><a href="#privacy">Privacy</a><a href="#features">Features</a><a href="#top">↑ Back to top</a></div>
+    <div>Kodou MK14 — made by <a href="https://github.com/Baeblade888" rel="me">Baeblade888</a></div>
+    <div class="links"><a href="https://github.com/Baeblade888/kodou/issues">Send feedback</a><a href="#privacy">Privacy</a><a href="#features">Features</a><a href="#top">↑ Back to top</a></div>
     <button id="gravityBtn" class="btn btn-secondary" style="margin-top:16px;font-size:10px;padding:9px 18px">🌍 Gravity</button>
     <div id="gravityHint" style="font-size:10px;margin-top:6px;color:var(--muted)">(click the button to drop it, click anywhere to undo)</div>
   </footer>
@@ -582,7 +632,7 @@
   document.addEventListener('pointerdown',ensureCtx,{once:true});
   document.addEventListener('pointerover',e=>{
     const el=e.target.closest('.btn, nav a, .vis-switcher button, .plat');
-    if(el)blip(520+Math.random()*90);
+    if(el&&!window.demoPlaying)blip(520+Math.random()*90);
   });
 
   // ── Cursor trail: small neon particles following the pointer. Skipped entirely
